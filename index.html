@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screaming Chicken Video</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #1a1a1a;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        .video-container {
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* View Counter Style */
+        #view-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            border: 1px solid #444;
+            backdrop-filter: blur(5px);
+        }
+
+        .count-number {
+            font-weight: bold;
+            color: #00ff00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-container">
+        <video controls autoplay loop>
+            <source src="aaa.mp4" type="video/mp4">
+            Browser kamu tidak mendukung tag video.
+        </video>
+    </div>
+
+    <div id="view-counter">
+        👀 Views: <span id="count" class="count-number">Loading...</span>
+    </div>
+
+    <script>
+        // Fungsi untuk mengambil dan menambah jumlah view menggunakan CountAPI
+        async function updateCounter() {
+            try {
+                // Ganti 'ayam-teriak-unik' dengan kata kunci unik apa saja agar counter tidak tercampur orang lain
+                const response = await fetch('https://api.countapi.xyz/hit/screaming-chicken-site/visits');
+                const data = await response.json();
+                document.getElementById('count').innerText = data.value.toLocaleString();
+            } catch (error) {
+                console.log("Counter error:", error);
+                document.getElementById('count').innerText = "Offline";
+            }
+        }
+
+        updateCounter();
+    </script>
+</body>
+</html>
